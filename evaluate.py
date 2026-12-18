@@ -2,7 +2,11 @@
     python evaluate.py --family td3 --cell N64 --scenario rho95
 Reports the one-shot policy, the three refinement tiers
 (bank fixed at S = 64; rounds T = 5 / 13 / 33), and random phases through the same map. Protocol: 50 contexts
-x 3 planning banks x 100 fresh outer channel draws per decision."""
+x 3 planning banks x 100 fresh outer channel draws per decision.
+
+This is a quick check of one released model with its own random seeds, so
+its numbers are close to, but not identical with, the paper. The paper's
+numbers (all seeds, baselines, ablations) come from paper/paper_eval.py."""
 import argparse
 import pathlib
 import time

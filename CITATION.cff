@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "UAV-Mounted RIS Contextual Bandit"
+type: software
+license: MIT
+repository-code: "https://github.com/AnKhSaid/UAV-Mounted-RIS-Contextual-Bandit"
+authors:
+  - family-names: Saeed
+    given-names: Anas K.
+  - family-names: Salim
+    given-names: Mahmoud M.
+  - family-names: Nasir
+    given-names: Ali Arshad
+  - family-names: Muqaibel
+    given-names: Ali H.
+preferred-citation:
+  type: article
+  title: "Throughput Optimization in UAV-Mounted RIS under Jittering and Imperfect CSI via DRL"
+  journal: "IEEE Internet of Things Journal"
+  year: 2026
+  doi: "10.1109/JIOT.2026.3750278"
+  url: "https://ieeexplore.ieee.org/document/11775621"
+  authors:
+    - family-names: Saeed
+      given-names: Anas K.
+    - family-names: Salim
+      given-names: Mahmoud M.
+    - family-names: Nasir
+      given-names: Ali Arshad
+    - family-names: Muqaibel
+      given-names: Ali H.

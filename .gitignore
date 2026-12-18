@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 # Trained checkpoints are published as GitHub Release assets (see README)
 models/*.zip
+# Outputs of paper/paper_eval.py and the figure scripts
+results/reproduced/
+results/figures_rebuilt/

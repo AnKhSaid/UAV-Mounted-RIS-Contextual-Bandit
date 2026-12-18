@@ -1,33 +1,7 @@
+# Shared configuration read by train.py, evaluate.py and paper/*.py.
+# Per-cell settings (N, K, M, training steps, buffer, seeds) are in
+# recipes.json and override the values below.
 # ===================================================================
-# General Run Settings
-# ===================================================================
-run_settings:
-  model_type: "TD3"      # Supported: "TD3", "DDPG", "SD3"
-  device: "cuda"          # "cuda" or "cpu"
-  trainer: "sb3"
-  seed: 48
-  training_seed: 99
-  eval_seed: 4
-  enable_logging: True
-# ===================================================================
-# Training and Testing Structure
-# ===================================================================
-training_params:
-  n_envs: 1                   # Number of parallel environments
-  # Budget rule ~5k x action_dim (N144 base = 600k). Champion adds a +150k
-  target_episodes_per_env: 600000
-  steps_per_episode: 1      # contextual bandit, no bootstrapping
-  two_phase:                # pinned continuation (ALGORITHM.md): fresh Adam
-    enabled: true           # (split lrs), fresh replay, fresh env seed,
-    steps: 150000           # always on the eager SB3 path
-    actor_lr: 1.0e-5
-    critic_lr: 1.0e-4
-    training_seed: 4099
-
-testing_params:
-  test_episodes: 2000            # Number of episodes for final evaluation
-  test_steps: 1                  # Max steps per episode during evaluation
-# ==================================================================
 # Model Hyperparameters
 # ===================================================================
 model_hyperparameters:
@@ -35,27 +9,21 @@ model_hyperparameters:
   shared:
     learning_rate: 0.0001
     batch_size: 32
-    # Buffer law: min(budget, ~1-2e9/action_dim^2); N144 = 10k (N64 100k,
-    # N16/36 full). Seed-verified winner over the gs2/pd6/nc1 variant.
-    buffer_size: 10000
-    learning_starts: 0     #INFEASIBLE ACTIONS, KEEP AT ZERO
+    buffer_size: 10000     # per-cell buffer sizes are set in recipes.json
+    learning_starts: 0
     train_freq: [1, "step"]
     gradient_steps: 1
-    gamma: 0 #contextual bandit, no bootstrapping
+    gamma: 0              # contextual bandit (fixed to 0 in TD3.py / ddpg.py)
     policy_kwargs:
       n_critics: 2
       net_arch:
-        pi: [256, 256]  # Deep and wide for Actor
-        qf: [256, 256]  # Deep and wide for Critic
+        pi: [256, 256]
+        qf: [256, 256]
     action_noise:
       sigma_bf: 0.35
       sigma_ris: 0.35
   TD3_shared:
     policy_delay: 3
-
-  # Specific params for DDPG (if any)
-  DDPG:
-    {} # No specific params needed now
 
 
 # ===================================================================
@@ -72,7 +40,7 @@ env_parameters:
   ]
   num_users: 4
   BS_antennas: 4
-  RIS_elements: 144
+  RIS_elements: 144      # overridden per cell by recipes.json
   P_max: 1
   awgn_power_dbw: -131.0
   distance_normalization_factor: 300.0
@@ -102,31 +70,3 @@ env_parameters:
   pda_beta_min: 0.2
   pda_alpha: 1.6
   pda_phi_frac: 0.43
-# ===================================================================
-# Benchmark Settings (for oracle.py)
-# ===================================================================
-benchmark_settings:
-  enable: True               # Set to True to run oracle.py
-  method: "WMMSE_EIG"        # "WMMSE_EIG" or "WMMSE_EIG_SAA"
-  num_episodes: 2000         # Number of test episodes for the benchmark
-  verbose: False              # Print AO loop progress and warnings
-  parallel_workers: 1
-  # --- Parameters for WMMSE_EIG ---
-  WMMSE_EIG_Params:
-    ao_max: 70              # Max AO iterations (G -> phi -> G -> ...)
-    wmmse_inner: 12         # Inner WMMSE iterations (for fixed phi)
-    wmmse_bisection_steps: 30
-    wmmse_bisection_lam_high: 1e6
-
-  SAA_Params:
-    num_scenarios:  6         # S in SAA
-    resample_each_iter: True   # resample scenarios each AO iter (classic SAA)
-# ===================================================================
-# Refinement Settings (optional post-policy AO; root refine.py)
-# ===================================================================
-refinement:
-  # Universal collapsed-IID post-training setting (2026-08-14 search).
-  T: 13
-  inner: 4
-  lr: 0.15
-  n_saa: null   # null = auto (64 under CSI error or jitter, 1 nominal)

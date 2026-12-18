@@ -1,7 +1,11 @@
+# Tested with Python 3.13. For GPU PyTorch, install torch first from
+# https://pytorch.org (e.g. the CUDA 13.0 build used for the paper,
+# torch==2.9.1+cu130), then install the rest of this file.
 numpy==2.2.6
 scipy==1.16.3
-torch==2.9.1+cu130
+torch==2.9.1
 gymnasium==1.2.2
 stable-baselines3==2.7.1
 PyYAML==6.0.3
 openpyxl==3.1.5
+matplotlib==3.10.7

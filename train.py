@@ -47,7 +47,10 @@ def main():
         raise SystemExit("this cell ships its base checkpoint; no fine-tune")
 
     env_cfg = deep_merge(config["env_parameters"], recipe["env"])
-    hp = deep_merge(config["model_hyperparameters"], stage.get("hp", {}))
+    sections = config["model_hyperparameters"]
+    hp = dict(sections.get("shared", {}))
+    hp.update(sections.get("TD3_shared", {}))
+    hp = deep_merge(hp, stage.get("hp", {}))
     hp.pop("trainer", None)
 
     np.random.seed(20)
