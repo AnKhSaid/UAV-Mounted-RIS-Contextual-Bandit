@@ -3,7 +3,8 @@
 # ===================================================================
 run_settings:
   model_type: "TD3"      # Supported: "TD3", "DDPG", "SD3"
-  device: "cuda"         # "cuda" or "cpu"
+  device: "cuda"          # "cuda" or "cpu"
+  trainer: "sb3"
   seed: 48
   training_seed: 99
   eval_seed: 4
@@ -13,8 +14,15 @@ run_settings:
 # ===================================================================
 training_params:
   n_envs: 1                   # Number of parallel environments
-  target_episodes_per_env: 200000  # Total training length
+  # Budget rule ~5k x action_dim (N144 base = 600k). Champion adds a +150k
+  target_episodes_per_env: 600000
   steps_per_episode: 1      # contextual bandit, no bootstrapping
+  two_phase:                # pinned continuation (ALGORITHM.md): fresh Adam
+    enabled: true           # (split lrs), fresh replay, fresh env seed,
+    steps: 150000           # always on the eager SB3 path
+    actor_lr: 1.0e-5
+    critic_lr: 1.0e-4
+    training_seed: 4099
 
 testing_params:
   test_episodes: 2000            # Number of episodes for final evaluation
@@ -27,18 +35,21 @@ model_hyperparameters:
   shared:
     learning_rate: 0.0001
     batch_size: 32
-    buffer_size: 20000
+    # Buffer law: min(budget, ~1-2e9/action_dim^2); N144 = 10k (N64 100k,
+    # N16/36 full). Seed-verified winner over the gs2/pd6/nc1 variant.
+    buffer_size: 10000
     learning_starts: 0     #INFEASIBLE ACTIONS, KEEP AT ZERO
     train_freq: [1, "step"]
     gradient_steps: 1
     gamma: 0 #contextual bandit, no bootstrapping
     policy_kwargs:
+      n_critics: 2
       net_arch:
         pi: [256, 256]  # Deep and wide for Actor
         qf: [256, 256]  # Deep and wide for Critic
     action_noise:
-      sigma_bf: 0.2
-      sigma_ris: 0.1
+      sigma_bf: 0.35
+      sigma_ris: 0.35
   TD3_shared:
     policy_delay: 3
 
@@ -51,7 +62,7 @@ model_hyperparameters:
 # Environment Parameters
 # ===================================================================
 env_parameters:
-  
+
   # --- System and Location Parameters ---
   q_UAV: [50, 0, 50]
   p_BS: [0, 0, 20]
@@ -61,7 +72,7 @@ env_parameters:
   ]
   num_users: 4
   BS_antennas: 4
-  RIS_elements: 16
+  RIS_elements: 144
   P_max: 1
   awgn_power_dbw: -131.0
   distance_normalization_factor: 300.0
@@ -82,7 +93,15 @@ env_parameters:
   # --- CSI Error and Robustness Parameters ---
   cascaded_error_rho: 1
   sigma_jitt_deg: 0
-  S_samples: 1
+
+  # --- QoS / PDA Parameters (read by UAVRISEnv) ---
+  r_min: 1.0
+  lam: 5.0
+  pda: true
+  pda_known: false
+  pda_beta_min: 0.2
+  pda_alpha: 1.6
+  pda_phi_frac: 0.43
 # ===================================================================
 # Benchmark Settings (for oracle.py)
 # ===================================================================
@@ -98,9 +117,16 @@ benchmark_settings:
     wmmse_inner: 12         # Inner WMMSE iterations (for fixed phi)
     wmmse_bisection_steps: 30
     wmmse_bisection_lam_high: 1e6
-    ao_tol: 0.0001
-    wmmse_tol: 0.0001
 
   SAA_Params:
     num_scenarios:  6         # S in SAA
     resample_each_iter: True   # resample scenarios each AO iter (classic SAA)
+# ===================================================================
+# Refinement Settings (optional post-policy AO; root refine.py)
+# ===================================================================
+refinement:
+  # Universal collapsed-IID post-training setting (2026-08-14 search).
+  T: 13
+  inner: 4
+  lr: 0.15
+  n_saa: null   # null = auto (64 under CSI error or jitter, 1 nominal)

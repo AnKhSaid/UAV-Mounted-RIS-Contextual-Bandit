@@ -10,14 +10,15 @@ from ddpg import ConstrainedDDPG, ConstrainedDDPGPolicy
 # -------------------------
 class HybridGaussianNoise(ActionNoise):
     """
-    Independent Gaussian noise for the beamformer and RIS parts.
-    Sizes inferred from env_params.
+    Split exploration noise for the structured [knob, 2N] action:
+    sigma_bf on the head dims (action_dim - 2N), sigma_ris on the 2N RIS tail.
     """
-    def __init__(self, env_params: dict, sigma_bf: float = 0.1, sigma_ris: float = 0.1):
+    def __init__(self, env_params: dict, action_dim: int, sigma_bf: float = 0.1, sigma_ris: float = 0.1):
         super().__init__()
-        self.n_bf = 2 * int(env_params["BS_antennas"]) * int(env_params["num_users"])
-        self.n_ris_params = 2 * int(env_params["RIS_elements"])
-        
+        N = int(env_params["RIS_elements"])
+        self.n_ris_params = 2 * N if int(action_dim) >= 2 * N else 0
+        self.n_bf = int(action_dim) - self.n_ris_params
+
         self.sigma_bf = float(sigma_bf)
         self.sigma_ris = float(sigma_ris)
 
@@ -46,13 +47,13 @@ def _as_tuple_train_freq(train_freq: Union[int, Tuple[int, str], list]) -> Union
     return train_freq
 
 
-def _make_internal_noise(env_params: Dict[str, Any], params: Dict[str, Any]) -> Optional[ActionNoise]:
+def _make_internal_noise(env_params: Dict[str, Any], action_dim: int, params: Dict[str, Any]) -> Optional[ActionNoise]:
     an = params.get("action_noise", {})
     sigma_bf = float(an.get("sigma_bf", 0.0))
     sigma_ris = float(an.get("sigma_ris", 0.0))
     if sigma_bf == 0.0 and sigma_ris == 0.0:
         return None
-    return HybridGaussianNoise(env_params, sigma_bf=sigma_bf, sigma_ris=sigma_ris)
+    return HybridGaussianNoise(env_params, action_dim, sigma_bf=sigma_bf, sigma_ris=sigma_ris)
 
 
 # -------------------------
@@ -67,13 +68,15 @@ def build_model(
     verbose: int,
     model_hyperparams: Dict[str, Any],
     env_params: Dict[str, Any],
+    trainer: str = "sb3",
 ):
     """
     Build a contextual bandit agent (TD3 or DDPG style).
     """
     params = model_hyperparams
     train_freq = _as_tuple_train_freq(params.get("train_freq", (1, "step")))
-    internal_noise = _make_internal_noise(env_params, params)
+    action_dim = int(np.prod(env.action_space.shape))
+    internal_noise = _make_internal_noise(env_params, action_dim, params)
 
     # Pass env_params + internal noise object into the policy
     pk = dict(params.get("policy_kwargs", {}))
@@ -83,7 +86,11 @@ def build_model(
     if model_type.upper() == "TD3":
         policy_delay = int(params.get("policy_delay", 2))
 
-        return ConstrainedTD3(
+        algo_cls = ConstrainedTD3
+        if trainer != "sb3":
+            raise ValueError(f"Unknown trainer: {trainer}")
+
+        return algo_cls(
             policy=ConstrainedTD3Policy,
             env=env,
             seed=seed,

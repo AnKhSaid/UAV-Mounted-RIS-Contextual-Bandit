@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Trained checkpoints are published as GitHub Release assets (see README)
+models/*.zip

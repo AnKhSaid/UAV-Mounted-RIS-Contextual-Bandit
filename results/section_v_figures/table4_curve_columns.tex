@@ -1,0 +1,15 @@
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Curve unknown} & \multicolumn{2}{c}{Curve calibrated} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & Joint QoS & Sum (bps/Hz) & Joint QoS & Sum (bps/Hz) \\
+\midrule
+Proposed, policy only & $0.035 \pm 0.003$ & $3.78 \pm 0.04$ & $0.035 \pm 0.003$ & $3.78 \pm 0.04$ \\
+Proposed, $T=5$ & $0.793 \pm 0.004$ & $9.66 \pm 0.03$ & $0.890 \pm 0.002$ & $11.27 \pm 0.02$ \\
+Proposed, $T=13$ & $0.865 \pm 0.002$ & $10.58 \pm 0.04$ & $0.929 \pm 0.002$ & $12.23 \pm 0.02$ \\
+Proposed, $T=33$ & $0.864 \pm 0.005$ & $10.72 \pm 0.04$ & $0.942 \pm 0.002$ & $12.73 \pm 0.02$ \\
+Robust SAA optimizer (cold start) & $0.766$ & $10.24$ & $0.957$ & $13.60$ \\
+Classical QoS optimizer & $0.011$ & $3.42$ & $0.048$ & $4.32$ \\
+\bottomrule
+\end{tabular}
+% rho95_jit5 at K=M=4, N=64; the policy-only row is curve-blind by construction (identical in both columns); mean $\pm$ 95\% CI across seeds where applicable

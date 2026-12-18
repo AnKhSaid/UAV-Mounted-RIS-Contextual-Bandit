@@ -1,0 +1,1284 @@
+{
+ "td3": {
+  "N16": {
+   "env": {
+    "RIS_elements": 16
+   },
+   "base": {
+    "steps": 200000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 200000
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32
+    }
+   }
+  },
+  "N36": {
+   "env": {
+    "RIS_elements": 36,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 300000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 300000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32,
+     "policy_kwargs": {
+      "n_critics": 2,
+      "net_arch": {
+       "pi": [
+        256,
+        256
+       ],
+       "qf": [
+        256,
+        256
+       ]
+      }
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32
+    }
+   }
+  },
+  "N64": {
+   "env": {
+    "RIS_elements": 64
+   },
+   "base": {
+    "steps": 400000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 100000
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32
+    }
+   }
+  },
+  "N100": {
+   "env": {
+    "RIS_elements": 100,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 800000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 40000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32,
+     "policy_kwargs": {
+      "n_critics": 2,
+      "net_arch": {
+       "pi": [
+        256,
+        256
+       ],
+       "qf": [
+        256,
+        256
+       ]
+      }
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "buffer_size": 40000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32
+    }
+   }
+  },
+  "N144": {
+   "env": {
+    "RIS_elements": 144,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 600000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 10000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32,
+     "policy_kwargs": {
+      "n_critics": 2,
+      "net_arch": {
+       "pi": [
+        256,
+        256
+       ],
+       "qf": [
+        256,
+        256
+       ]
+      }
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "buffer_size": 10000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32
+    }
+   }
+  },
+  "N196": {
+   "env": {
+    "RIS_elements": 196,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 2000000,
+    "seed": 123,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 12000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32,
+     "policy_kwargs": {
+      "n_critics": 2,
+      "net_arch": {
+       "pi": [
+        256,
+        256
+       ],
+       "qf": [
+        256,
+        256
+       ]
+      }
+     }
+    }
+   },
+   "finetune": null
+  },
+  "N256": {
+   "env": {
+    "RIS_elements": 256,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 2600000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 8000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32,
+     "policy_kwargs": {
+      "n_critics": 2,
+      "net_arch": {
+       "pi": [
+        256,
+        256
+       ],
+       "qf": [
+        256,
+        256
+       ]
+      }
+     }
+    }
+   },
+   "finetune": null
+  },
+  "K2M4N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 2,
+    "BS_antennas": 4,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 400000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 100000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32,
+     "policy_kwargs": {
+      "n_critics": 2,
+      "net_arch": {
+       "pi": [
+        256,
+        256
+       ],
+       "qf": [
+        256,
+        256
+       ]
+      }
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32
+    }
+   }
+  },
+  "K4M8N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 4,
+    "BS_antennas": 8,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 400000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 100000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32,
+     "policy_kwargs": {
+      "n_critics": 2,
+      "net_arch": {
+       "pi": [
+        256,
+        256
+       ],
+       "qf": [
+        256,
+        256
+       ]
+      }
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32
+    }
+   }
+  },
+  "K6M8N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 6,
+    "BS_antennas": 8,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 400000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 100000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32,
+     "policy_kwargs": {
+      "n_critics": 2,
+      "net_arch": {
+       "pi": [
+        256,
+        256
+       ],
+       "qf": [
+        256,
+        256
+       ]
+      }
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32
+    }
+   }
+  },
+  "K8M8N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 8,
+    "BS_antennas": 8,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 400000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 100000,
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32,
+     "policy_kwargs": {
+      "n_critics": 2,
+      "net_arch": {
+       "pi": [
+        256,
+        256
+       ],
+       "qf": [
+        256,
+        256
+       ]
+      }
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "gradient_steps": 1,
+     "policy_delay": 3,
+     "learning_rate": 0.0001,
+     "batch_size": 32
+    }
+   }
+  },
+  "K12M16N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 12,
+    "BS_antennas": 16,
+    "pda_known": false,
+    "possible_user_locations": [
+     [
+      100.0,
+      100.0,
+      0.0
+     ],
+     [
+      120.0,
+      80.0,
+      0.0
+     ],
+     [
+      80.0,
+      120.0,
+      0.0
+     ],
+     [
+      150.0,
+      150.0,
+      0.0
+     ],
+     [
+      50.0,
+      50.0,
+      0.0
+     ],
+     [
+      200.0,
+      100.0,
+      0.0
+     ],
+     [
+      100.0,
+      200.0,
+      0.0
+     ],
+     [
+      180.0,
+      180.0,
+      0.0
+     ],
+     [
+      70.0,
+      130.0,
+      0.0
+     ],
+     [
+      130.0,
+      70.0,
+      0.0
+     ],
+     [
+      170.77,
+      129.46,
+      0.0
+     ],
+     [
+      141.94,
+      166.4,
+      0.0
+     ],
+     [
+      95.09,
+      166.9,
+      0.0
+     ],
+     [
+      65.48,
+      130.57,
+      0.0
+     ],
+     [
+      75.43,
+      84.78,
+      0.0
+     ],
+     [
+      117.43,
+      64.0,
+      0.0
+     ],
+     [
+      159.86,
+      83.89,
+      0.0
+     ],
+     [
+      216.64,
+      126.46,
+      0.0
+     ],
+     [
+      172.88,
+      200.39,
+      0.0
+     ],
+     [
+      87.8,
+      212.28,
+      0.0
+     ],
+     [
+      25.46,
+      153.17,
+      0.0
+     ],
+     [
+      32.8,
+      67.58,
+      0.0
+     ],
+     [
+      104.3,
+      19.95,
+      0.0
+     ],
+     [
+      186.12,
+      46.16,
+      0.0
+     ]
+    ]
+   },
+   "base": {
+    "steps": 600000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 100000
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "buffer_size": 100000
+    }
+   }
+  },
+  "K16M24N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 16,
+    "BS_antennas": 24,
+    "pda_known": false,
+    "possible_user_locations": [
+     [
+      100.0,
+      100.0,
+      0.0
+     ],
+     [
+      120.0,
+      80.0,
+      0.0
+     ],
+     [
+      80.0,
+      120.0,
+      0.0
+     ],
+     [
+      150.0,
+      150.0,
+      0.0
+     ],
+     [
+      50.0,
+      50.0,
+      0.0
+     ],
+     [
+      200.0,
+      100.0,
+      0.0
+     ],
+     [
+      100.0,
+      200.0,
+      0.0
+     ],
+     [
+      180.0,
+      180.0,
+      0.0
+     ],
+     [
+      70.0,
+      130.0,
+      0.0
+     ],
+     [
+      130.0,
+      70.0,
+      0.0
+     ],
+     [
+      170.77,
+      129.46,
+      0.0
+     ],
+     [
+      141.94,
+      166.4,
+      0.0
+     ],
+     [
+      95.09,
+      166.9,
+      0.0
+     ],
+     [
+      65.48,
+      130.57,
+      0.0
+     ],
+     [
+      75.43,
+      84.78,
+      0.0
+     ],
+     [
+      117.43,
+      64.0,
+      0.0
+     ],
+     [
+      159.86,
+      83.89,
+      0.0
+     ],
+     [
+      216.64,
+      126.46,
+      0.0
+     ],
+     [
+      172.88,
+      200.39,
+      0.0
+     ],
+     [
+      87.8,
+      212.28,
+      0.0
+     ],
+     [
+      25.46,
+      153.17,
+      0.0
+     ],
+     [
+      32.8,
+      67.58,
+      0.0
+     ],
+     [
+      104.3,
+      19.95,
+      0.0
+     ],
+     [
+      186.12,
+      46.16,
+      0.0
+     ]
+    ]
+   },
+   "base": {
+    "steps": 600000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "buffer_size": 100000
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "buffer_size": 100000
+    }
+   }
+  }
+ },
+ "ddpg": {
+  "N16": {
+   "env": {
+    "RIS_elements": 16,
+    "num_users": 4,
+    "BS_antennas": 4,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 200000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   }
+  },
+  "N36": {
+   "env": {
+    "RIS_elements": 36,
+    "num_users": 4,
+    "BS_antennas": 4,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 300000,
+    "seed": 7,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   }
+  },
+  "N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 4,
+    "BS_antennas": 4,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 400000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   }
+  },
+  "N100": {
+   "env": {
+    "RIS_elements": 100,
+    "num_users": 4,
+    "BS_antennas": 4,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 800000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   }
+  },
+  "N144": {
+   "env": {
+    "RIS_elements": 144,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 600000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   }
+  },
+  "N196": {
+   "env": {
+    "RIS_elements": 196,
+    "num_users": 4,
+    "BS_antennas": 4,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 2000000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": null
+  },
+  "N256": {
+   "env": {
+    "RIS_elements": 256,
+    "num_users": 4,
+    "BS_antennas": 4,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 2600000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": null
+  },
+  "K2M4N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 2,
+    "BS_antennas": 4,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 400000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   }
+  },
+  "K4M8N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 4,
+    "BS_antennas": 8,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 400000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   }
+  },
+  "K6M8N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 6,
+    "BS_antennas": 8,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 400000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   }
+  },
+  "K8M8N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 8,
+    "BS_antennas": 8,
+    "pda_known": false
+   },
+   "base": {
+    "steps": 400000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": null
+  },
+  "K12M16N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 12,
+    "BS_antennas": 16,
+    "pda_known": false,
+    "possible_user_locations": [
+     [
+      100.0,
+      100.0,
+      0.0
+     ],
+     [
+      120.0,
+      80.0,
+      0.0
+     ],
+     [
+      80.0,
+      120.0,
+      0.0
+     ],
+     [
+      150.0,
+      150.0,
+      0.0
+     ],
+     [
+      50.0,
+      50.0,
+      0.0
+     ],
+     [
+      200.0,
+      100.0,
+      0.0
+     ],
+     [
+      100.0,
+      200.0,
+      0.0
+     ],
+     [
+      180.0,
+      180.0,
+      0.0
+     ],
+     [
+      70.0,
+      130.0,
+      0.0
+     ],
+     [
+      130.0,
+      70.0,
+      0.0
+     ],
+     [
+      170.77,
+      129.46,
+      0.0
+     ],
+     [
+      141.94,
+      166.4,
+      0.0
+     ],
+     [
+      95.09,
+      166.9,
+      0.0
+     ],
+     [
+      65.48,
+      130.57,
+      0.0
+     ],
+     [
+      75.43,
+      84.78,
+      0.0
+     ],
+     [
+      117.43,
+      64.0,
+      0.0
+     ],
+     [
+      159.86,
+      83.89,
+      0.0
+     ],
+     [
+      216.64,
+      126.46,
+      0.0
+     ],
+     [
+      172.88,
+      200.39,
+      0.0
+     ],
+     [
+      87.8,
+      212.28,
+      0.0
+     ],
+     [
+      25.46,
+      153.17,
+      0.0
+     ],
+     [
+      32.8,
+      67.58,
+      0.0
+     ],
+     [
+      104.3,
+      19.95,
+      0.0
+     ],
+     [
+      186.12,
+      46.16,
+      0.0
+     ]
+    ]
+   },
+   "base": {
+    "steps": 600000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": null
+  },
+  "K16M24N64": {
+   "env": {
+    "RIS_elements": 64,
+    "num_users": 16,
+    "BS_antennas": 24,
+    "pda_known": false,
+    "possible_user_locations": [
+     [
+      100.0,
+      100.0,
+      0.0
+     ],
+     [
+      120.0,
+      80.0,
+      0.0
+     ],
+     [
+      80.0,
+      120.0,
+      0.0
+     ],
+     [
+      150.0,
+      150.0,
+      0.0
+     ],
+     [
+      50.0,
+      50.0,
+      0.0
+     ],
+     [
+      200.0,
+      100.0,
+      0.0
+     ],
+     [
+      100.0,
+      200.0,
+      0.0
+     ],
+     [
+      180.0,
+      180.0,
+      0.0
+     ],
+     [
+      70.0,
+      130.0,
+      0.0
+     ],
+     [
+      130.0,
+      70.0,
+      0.0
+     ],
+     [
+      170.77,
+      129.46,
+      0.0
+     ],
+     [
+      141.94,
+      166.4,
+      0.0
+     ],
+     [
+      95.09,
+      166.9,
+      0.0
+     ],
+     [
+      65.48,
+      130.57,
+      0.0
+     ],
+     [
+      75.43,
+      84.78,
+      0.0
+     ],
+     [
+      117.43,
+      64.0,
+      0.0
+     ],
+     [
+      159.86,
+      83.89,
+      0.0
+     ],
+     [
+      216.64,
+      126.46,
+      0.0
+     ],
+     [
+      172.88,
+      200.39,
+      0.0
+     ],
+     [
+      87.8,
+      212.28,
+      0.0
+     ],
+     [
+      25.46,
+      153.17,
+      0.0
+     ],
+     [
+      32.8,
+      67.58,
+      0.0
+     ],
+     [
+      104.3,
+      19.95,
+      0.0
+     ],
+     [
+      186.12,
+      46.16,
+      0.0
+     ]
+    ]
+   },
+   "base": {
+    "steps": 600000,
+    "seed": 48,
+    "training_seed": 99,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   },
+   "finetune": {
+    "steps": 150000,
+    "actor_lr": 1e-05,
+    "training_seed": 4099,
+    "hp": {
+     "policy_kwargs": {
+      "n_critics": 1
+     }
+    }
+   }
+  }
+ }
+}

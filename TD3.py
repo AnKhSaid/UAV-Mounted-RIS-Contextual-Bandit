@@ -18,40 +18,30 @@ from stable_baselines3.td3.policies import TD3Policy
 
 class DifferentiableSafetyLayer(nn.Module):
     """
-    Projects actions onto the feasible set:
-      1) Beamformer power: ||g||^2 <= P_max
-      2) RIS: unit-modulus (per element)
+    Projects actions onto the feasible set for the structured [knob, 2N] map:
+      1) Head (knob a): tanh squashing to [-1, 1]
+      2) RIS: unit-modulus (per element) on the 2N tail
     """
 
-    def __init__(self, bf_dims: int, ris_dims: int, p_max: float, eps: float = 1e-8):
+    def __init__(self, head_dims: int, ris_dims: int, p_max: float, eps: float = 1e-8):
         super().__init__()
-        self.bf_dims = int(bf_dims)
+        self.head_dims = int(head_dims)
         self.ris_dims = int(ris_dims)
         self.register_buffer("p_max", torch.tensor(p_max, dtype=torch.float32))
         self.register_buffer("eps", torch.tensor(eps, dtype=torch.float32))
 
     def forward(self, raw_action: torch.Tensor) -> torch.Tensor:
-        bf = raw_action[..., : self.bf_dims]
-        ris = raw_action[..., self.bf_dims :]
-        bf_proj = self._project_beamformer(bf)
-        ris_proj = self._project_ris(ris)
-        return torch.cat([bf_proj, ris_proj], dim=-1)
-
-    def _project_beamformer(self, bf_action: torch.Tensor) -> torch.Tensor:
-        power = torch.sum(bf_action ** 2, dim=-1, keepdim=True)
-        scale = torch.minimum(
-            torch.ones_like(power), torch.sqrt(self.p_max / (power + self.eps))
-        )
-        return bf_action * scale
-
-    def _project_ris(self, ris_action: torch.Tensor) -> torch.Tensor:
-        if self.ris_dims == 0:
-            return ris_action
-        bsz = ris_action.shape[0]
+        head = raw_action[..., : self.head_dims]
+        ris = raw_action[..., self.head_dims :]
         n = self.ris_dims // 2
-        ris2 = ris_action.view(bsz, n, 2)
+        ris2 = ris.view(ris.shape[0], n, 2)
         norms = torch.norm(ris2, dim=-1, keepdim=True)
-        return (ris2 / (norms + self.eps)).view(bsz, -1)
+        ris_proj = ris2 / (norms + self.eps)
+        default_phase = torch.zeros_like(ris_proj)
+        default_phase[..., 0] = 1.0
+        ris_proj = torch.where(norms == 0.0, default_phase, ris_proj)
+        ris_proj = ris_proj.view(ris.shape[0], -1)
+        return torch.cat([torch.tanh(head), ris_proj], dim=-1)
 
 
 class ConstrainedActor(nn.Module):
@@ -83,11 +73,11 @@ class ConstrainedActor(nn.Module):
         layers += [nn.Linear(last, action_dim)]
         self.mu = nn.Sequential(*layers)
 
-        bf_dims = 2 * env_params["BS_antennas"] * env_params["num_users"]
-        ris_dims = 2 * env_params["RIS_elements"]
+        N = int(env_params["RIS_elements"])
+        ris_dims = 2 * N if action_dim >= 2 * N else 0
 
         self.safety_layer = DifferentiableSafetyLayer(
-            bf_dims=bf_dims,
+            head_dims=action_dim - ris_dims,
             ris_dims=ris_dims,
             p_max=env_params["P_max"],
         )

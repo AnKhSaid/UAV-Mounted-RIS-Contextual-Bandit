@@ -1,0 +1,23 @@
+\begin{tabular}{llcccc}
+\toprule
+Case & Curve & $T=1$ & $T=5$ & $T=13$ & $T=33$ \\
+\midrule
+$K=8$, $M=8$, $\rho=0.95$, $5^\circ$ & calibrated & $+0.024$ / $+0.75$ & $+0.103$ / $+0.74$ & $+0.060$ / $+0.44$ & $+0.033$ / $+0.23$ \\ % policy n=5, random n=3
+$K=8$, $M=8$, $\rho=0.95$, $5^\circ$ & unknown & $+0.031$ / $+2.57$ & $+0.119$ / $+1.95$ & $+0.129$ / $+1.59$ & $+0.082$ / $+1.00$ \\ % policy n=5, random n=3
+$N=16$, $\rho=0.95$, $5^\circ$ & calibrated & $+0.110$ / $+0.82$ & $+0.106$ / $+0.75$ & $+0.051$ / $+0.46$ & $+0.022$ / $+0.24$ \\ % policy n=5, random n=3
+$N=16$, $\rho=0.95$, $5^\circ$ & unknown & $+0.236$ / $+1.84$ & $+0.279$ / $+1.55$ & $+0.244$ / $+1.38$ & $+0.135$ / $+0.86$ \\ % policy n=5, random n=3
+$N=256$, $\rho=0.95$, $5^\circ$ & calibrated & $+0.036$ / $+0.20$ & $+0.010$ / $+0.28$ & $+0.003$ / $+0.13$ & $+0.002$ / $+0.07$ \\ % policy n=5, random n=3
+$N=256$, $\rho=0.95$, $5^\circ$ & unknown & $+0.094$ / $+0.76$ & $+0.008$ / $+0.18$ & $+0.005$ / $+0.43$ & $+0.008$ / $+0.45$ \\ % policy n=5, random n=3
+$N=64$, $\sigma_j=5^\circ$ & calibrated & $+0.008$ / $+0.98$ & $-0.004$ / $+0.98$ & $-0.005$ / $+0.76$ & $-0.002$ / $+0.62$ \\ % policy n=5, random n=3
+$N=64$, $\sigma_j=5^\circ$ & unknown & $+0.442$ / $+4.92$ & $+0.203$ / $+4.05$ & $+0.137$ / $+3.59$ & $+0.108$ / $+3.20$ \\ % policy n=5, random n=3
+$N=64$, nominal & calibrated & $+0.000$ / $+4.39$ & $+0.000$ / $+3.75$ & $+0.000$ / $+2.68$ & $+0.000$ / $+1.99$ \\ % policy n=5, random n=3
+$N=64$, nominal & unknown & $+0.600$ / $+15.05$ & $+0.233$ / $+13.30$ & $+0.093$ / $+9.57$ & $+0.047$ / $+6.57$ \\ % policy n=5, random n=3
+$N=64$, $\rho=0.90$, $10^\circ$ & calibrated & $+0.015$ / $+0.17$ & $+0.057$ / $+0.33$ & $+0.030$ / $+0.21$ & $+0.020$ / $+0.12$ \\ % policy n=5, random n=3
+$N=64$, $\rho=0.90$, $10^\circ$ & unknown & $+0.041$ / $+0.69$ & $+0.078$ / $+0.53$ & $+0.098$ / $+0.58$ & $+0.076$ / $+0.43$ \\ % policy n=5, random n=3
+$N=64$, $\rho=0.95$ & calibrated & $+0.029$ / $+0.61$ & $+0.002$ / $+0.84$ & $+0.001$ / $+0.63$ & $+0.000$ / $+0.46$ \\ % policy n=5, random n=3
+$N=64$, $\rho=0.95$ & unknown & $+0.376$ / $+3.28$ & $+0.068$ / $+2.04$ & $+0.040$ / $+2.02$ & $+0.042$ / $+1.71$ \\ % policy n=5, random n=3
+$N=64$, $\rho=0.95$, $5^\circ$ & calibrated & $+0.083$ / $+0.62$ & $+0.023$ / $+0.65$ & $+0.005$ / $+0.36$ & $+0.002$ / $+0.20$ \\ % policy n=10, random n=5
+$N=64$, $\rho=0.95$, $5^\circ$ & unknown & $+0.303$ / $+1.99$ & $+0.115$ / $+1.11$ & $+0.099$ / $+1.28$ & $+0.080$ / $+1.04$ \\ % policy n=10, random n=5
+\bottomrule
+\end{tabular}
+% each cell: joint-QoS gap / sum-throughput gap (bps/Hz), policy warm start minus random start, same refiner, same contexts, same planning draws; representative case uses 10 seeds vs 5 starts, screening cases 5 seeds vs 3 starts

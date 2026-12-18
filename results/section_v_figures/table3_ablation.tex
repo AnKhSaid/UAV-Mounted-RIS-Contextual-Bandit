@@ -1,0 +1,15 @@
+\begin{tabular}{lccc}
+\toprule
+Configuration & Joint QoS & Sum throughput (bps/Hz) & Latency (ms) \\
+\midrule
+Full proposed method (TD3 + refinement, $T=13$) & $0.865 \pm 0.002$ & $10.58 \pm 0.04$ & 49.7 \\
+Policy only (no refinement) & $0.035 \pm 0.003$ & $3.78 \pm 0.04$ & 1.0 \\
+Random-initialized refinement (no policy warm start)$^\dagger$ & $0.745$ & $9.21$ & 48.0 \\
+No planning margin & $0.846 \pm 0.003$ & $10.60 \pm 0.03$ & 49.7 \\
+DDPG backbone, policy only & $0.033 \pm 0.002$ & $3.76 \pm 0.04$ & 0.8 \\
+DDPG backbone (+ refinement, $T=13$) & $0.865 \pm 0.005$ & $10.60 \pm 0.04$ & 49.5 \\
+Proposed with the curve calibrated ($T=13$) & $0.929 \pm 0.002$ & $12.23 \pm 0.02$ & 43.9 \\
+\bottomrule
+\end{tabular}
+% curve unknown to map, refiner, and baselines; rho95_jit5 at K=M=4, N=64; mean $\pm$ 95\% CI across independently trained seeds; 50 contexts x 3 planning banks x 100 draws
+% $^\dagger$ does not use the trained policy, so it is a single value
